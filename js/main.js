@@ -8,7 +8,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),aid=s
 const plain=h=>{const t=document.createElement('textarea');t.innerHTML=h;return t.value};
 let D0={add:[],hide:[]};try{D0={...D0,...JSON.parse($('#data').textContent)}}catch(e){}
 const norm=a=>({id:+a.id,kind:['yt','memo'].includes(a.kind)?a.kind:'post',ar:a.ar.map(esc),en:a.en.map(esc),r:+a.r||1,stage:!!a.stage,big:aid(a.big),sm:aid(a.sm),blur:/^data:image\/(webp|jpeg|png);base64,[\w+/=]+$/.test(a.blur)?a.blur:'',f:aid(a.f),b:aid(a.b)});
-const ALL=[...D0.add.map(norm).reverse(),...W],gone=new Set(D0.hide.map(Number));
+/* names edited from the panel */
+const ED=D0.edit||{},renamed=w=>{const e=ED[w.id];return e?{...w,ren:1,ar:[0,1].map(i=>esc(e.ar?.[i])),en:[0,1].map(i=>esc(e.en?.[i]))}:w};
+/* site texts, numbers and WhatsApp edited from the panel; the page's own text is the default */
+const SITE=D0.site||{},TXT={};
+$$('[data-t]').forEach(e=>{const k=e.dataset.t;TXT[k]={};for(const l of['ar','en']){const s=e.querySelector('.'+l);TXT[k][l]=s.textContent;if(SITE[k]?.[l])s.textContent=SITE[k][l]}});
+$$('[data-s]').forEach(e=>{const v=parseInt(SITE[e.dataset.s]);if(v>0)e.textContent=e.dataset.n=v});
+const WA=/^[\w.]{3,40}$/.test(SITE.wa||'')?SITE.wa:'darsh2000',waUrl=t=>{const q=[/^\d+$/.test(WA)?'':'s=t',t?'text='+encodeURIComponent(t):''].filter(Boolean).join('&');return`https://wa.me/${WA}${q&&'?'+q}`};
+$('#wa2').href=waUrl();$('#wa2 bdi').textContent=WA;
+const ALL=[...D0.add.map(norm).reverse(),...W].map(renamed),gone=new Set(D0.hide.map(Number));
 W.splice(0,W.length,...ALL.filter(w=>!gone.has(w.id)));
 const blob=i=>i.startsWith('up/')?'img/'+i:'/_blob/'+i,big=w=>w.big?blob(w.big):`img/w${w.id}.webp`,sm=w=>w.sm?blob(w.sm):`img/w${w.id}s.webp`,blur=w=>w.big?w.blur:`img/w${w.id}b.webp`;
 const by=id=>W.find(w=>w.id==id);
@@ -104,7 +112,7 @@ let pre=$$('.w');if(calm){pre.forEach(t=>t.classList.remove('pre'));pre=[]}
 function unveil(){pre=pre.filter(t=>{const r=t.getBoundingClientRect();if(!r.height||r.top>innerHeight*.88)return true;if(r.bottom<0){t.classList.remove('pre');return false}
   t.style.clipPath='var(--to)';t.classList.remove('pre');setTimeout(()=>t.style.clipPath='',1200);return false})}
 $$('.w').forEach(t=>{t.onpointermove=e=>{if(e.pointerType!='mouse'||calm)return;const r=t.getBoundingClientRect();t.style.setProperty('--ry',((e.clientX-r.x)/r.width-.5)*10+'deg');t.style.setProperty('--rx',(.5-(e.clientY-r.y)/r.height)*10+'deg')};t.onpointerleave=()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
-$('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#posts').hidden=b.dataset.f=='yt';$('#yt').hidden=b.dataset.f=='post';kick()};
+$('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#social .tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#posts').hidden=b.dataset.f=='yt';$('#yt').hidden=b.dataset.f=='post';kick()};
 
 /* moving wall of work */
 const wall=$('#wall'),sq=W.filter(w=>w.kind!='yt'),row=a=>'<div>'+[...a,...a].map(w=>`<img src="${sm(w)}" alt="" loading="lazy">`).join('')+'</div>';
@@ -123,7 +131,7 @@ const flip=()=>{if(Math.cos(br*Math.PI/180)<0)return bt=turn()-28;setOpen(!open)
 const BK=[
  {id:41,f:'atlas-front',b:'atlas-back',s:'#262e33',ar:'مذكرة «أطلس رسومات» في الأحياء: بردية، وهيكل عظمي، وشباك على المدينة بالليل. الوش والضهر مشهد واحد متكمّل.',en:'“Drawing atlas”, a biology booklet: a papyrus, a skeleton and a window over the city at night. Front and back are one continuous scene.'},
  {id:9,f:'book',b:'',s:'#075074',ar:'مذكرة «1000 سؤال» في الكيمياء العضوية لمستر أحمد الحناوي: الغلاف والبوست بنفس الهوية.',en:'“1000 Questions”, an organic chemistry booklet for Mr Ahmed Elhenawy. The cover and the post share one identity.'}];
-const B=W.filter(w=>w.kind=='memo').map(w=>{const k=BK.find(k=>k.id==w.id);return k?{...k,w,f:`img/${k.f}.webp`,b:k.b&&`img/${k.b}.webp`}:{id:w.id,w,f:blob(w.f||w.big),b:w.b?blob(w.b):'',s:'#06305a',ar:`مذكرة «${w.ar[0]}»${w.ar[1]?'، '+w.ar[1]:''}.`,en:`“${w.en[0]}”${w.en[1]?', '+w.en[1]:''}.`}});
+const B=W.filter(w=>w.kind=='memo').map(w=>{const k=BK.find(k=>k.id==w.id);return k&&!w.ren?{...k,w,f:`img/${k.f}.webp`,b:k.b&&`img/${k.b}.webp`}:{id:w.id,w,f:k?`img/${k.f}.webp`:blob(w.f||w.big),b:k?k.b&&`img/${k.b}.webp`:w.b?blob(w.b):'',s:k?k.s:'#06305a',ar:`مذكرة «${w.ar[0]}»${w.ar[1]?'، '+w.ar[1]:''}.`,en:`“${w.en[0]}”${w.en[1]?', '+w.en[1]:''}.`}});
 $('.picks').innerHTML=B.map((k,i)=>`<button class="mini" data-book="${i}"><img src="${k.f}" alt="" loading="lazy"><span>${two(k.w,0)}</span></button>`).join('');
 function pick(i,spin){const k=B[i],go=()=>{$('#bk-f').src=k.f;$('#book .back').style.backgroundImage=k.b?`url(${k.b})`:'none';book.style.setProperty('--sp',k.s)};
   $('#bk-t').innerHTML=`<span class="ar">${k.ar}</span><span class="en">${k.en}</span>`;$('#bk-full').dataset.open=k.id;
@@ -137,7 +145,7 @@ book.onpointerup=()=>{if(drag!=null&&moved<6)flip();drag=null};book.onpointercan
 book.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();flip()}};
 
 /* quote lights up word by word; pills fan out */
-function splitQuote(){$$('#quote>span').forEach(s=>{if(!s.dataset.t){s.dataset.t=1;s.innerHTML=s.textContent.split(' ').map(x=>`<b>${x}</b>`).join(' ')}})}
+function splitQuote(){$$('#quote>span').forEach(s=>{if(!s.dataset.t){s.dataset.t=1;s.innerHTML=s.textContent.split(/\s+/).filter(Boolean).map(x=>`<b>${esc(x)}</b>`).join(' ')}})}
 function drawAbout(){
   const q=$('#quote').getBoundingClientRect(),h=innerHeight;
   if(q.top<h&&q.bottom>0){const p=clamp((h*.92-q.top)/(h*.45+q.height*.4)),b=$$(`#quote .${R.lang} b`);b.forEach((x,i)=>x.style.setProperty('--q',.35+.65*clamp(p*b.length*1.150-i)))}
@@ -172,12 +180,12 @@ $('#lbw').onclick=()=>{const w=W[at];lb.close();$('#f-type').value=w.kind=='memo
 /* whatsapp popup */
 function pop(o){$('#pop').classList.toggle('on',o);$('#pop').inert=!o;$('#bub').setAttribute('aria-expanded',o);$('#bub').classList.add('quiet');link();if(o)setTimeout(()=>$('#f-name').focus({preventScroll:true}),350);else $('#bub').focus({preventScroll:true})}
 const text=()=>{const o=$('#f-type').selectedOptions[0],a=R.lang=='ar',m=$('#f-msg').value.trim();return a?`أهلاً مستر كفوري، أنا ${$('#f-name').value.trim()}.\nمحتاج: ${o.dataset.ar}${m?'\n'+m:''}`:`Hi Mr Kofory, I'm ${$('#f-name').value.trim()}.\nI need: ${o.dataset.en}${m?'\n'+m:''}`};
-function link(){$('#send').href='https://wa.me/darsh2000?s=t&text='+encodeURIComponent(text());if($('#f-name').value.trim())$('#err').hidden=true}
+function link(){$('#send').href=waUrl(text());if($('#f-name').value.trim())$('#err').hidden=true}
 $('#form').addEventListener('input',link);$('#form').onsubmit=e=>{e.preventDefault();$('#send').click()};
 $('#send').onclick=e=>{link();if(!$('#f-name').value.trim()){e.preventDefault();$('#err').hidden=false;$('#f-name').focus();return}navigator.clipboard?.writeText(text()).catch(()=>{})};
 $('#bub').onclick=()=>pop(!$('#pop').classList.contains('on'));$('#popx').onclick=()=>pop(false);
 addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#pop').classList.contains('on')&&!lb.open)pop(false)});
 
 setLang();if(calm){measure();drawOrbit(3000)}requestAnimationFrame(loop);
-self.KADM={ALL,D0,sm,plain};
+self.KADM={ALL,D0,sm,plain,TXT,SITE,WA};
 }
