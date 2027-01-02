@@ -215,7 +215,7 @@ function drawAbout(){
 const measure=()=>{key='';kick()};
 let dirty=true;const kick=()=>dirty=true;
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',measure);
-const secs=['social','cases','services','about','contact'].map(i=>$('#'+i)),la=$$('#links a');
+const secs=['social','cases','services','packs','about','contact'].map(i=>$('#'+i)),la=$$('#links a');
 function onScroll(){if(calm)drawWall(0);drawStage();unveil();drawDock();if(!calm)drawAbout();$('#nav').classList.toggle('on',scrollY>40);$('#bub').classList.toggle('away',scrollY<200);if(scrollY>innerHeight*.6)$('#bub').classList.add('quiet');let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});la.forEach((a,i)=>a.classList.toggle('cur',i==c));heroOn=scrollY<innerHeight*1.100}
 function loop(n){if(dirty){dirty=false;onScroll()}if(!calm||dirty)drawWall(n);if(heroOn)drawReed(n);
   if(!calm||drag!=null||bt!=br){br+=(bt+(drag==null&&!open&&!calm?Math.sin(n/1600)*9:0)-br)*.08;book.style.setProperty('--r',br+'deg')}

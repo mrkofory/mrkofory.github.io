@@ -26,7 +26,7 @@ const field=[];
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('live',e.isIntersecting);if(e.isIntersecting)e.target.classList.add('in')}));field.forEach(f=>io.observe(f))}
 
 /* stepped edges */
-const edges=[[hero,'var(--bg)',1],[$('#memos'),'var(--band)'],[$('#process'),'#0b2cb1'],[contact,'#1951fc']].map(([s,col,foot],k)=>{
+const edges=[[hero,'var(--bg)',1],[$('#memos'),'var(--band)'],[$('#packs'),'var(--band)'],[$('#process'),'#0b2cb1'],[contact,'#1951fc']].map(([s,col,foot],k)=>{
   const e=document.createElement('div');e.className='edge-px';e.setAttribute('aria-hidden','true');e.style.setProperty('--e',col);const n=small()?9:17;
   e.innerHTML=Array.from({length:n},(_,i)=>`<i style="flex:${(.5+rnd(i+k*20)*1.6).toFixed(2)}"></i>`).join('');s.append(e);return{e,b:[...e.children],k}});
 function drawEdges(h){edges.forEach(({e,b,k})=>{const r=e.getBoundingClientRect();if(r.top>h+50||r.bottom<-50||!r.height)return;const p=(h-r.bottom)/h;
@@ -45,8 +45,8 @@ $$('.pad h2').forEach((h,k)=>{const d=document.createElement('div');d.className=
 const chip='M4 23a10 10 0 0 1 10-10h8a8 8 0 0 1 0 16h-6a5 5 0 0 1 0-10M42 23a10 10 0 0 1-10 10h-8';
 const rules=['#cases','#words'].map(s=>{const r=document.createElement('div');r.className='rule';r.setAttribute('aria-hidden','true');r.innerHTML=`<svg viewBox="0 0 184 46">${[0,46,92,138].map((x,i)=>`<path transform="translate(${x}) rotate(${i%2*180} 23 23)" d="${chip}"/>`).join('')}</svg><u></u>`;$(s).prepend(r);return r});
 if(!calm){
-  const rv=$$('.hd,#social .head h2,#social .head p,.lead,#memos .two>div:first-child>:is(h2,.big,p),.svc,#about h2,#about p,.trio>div,.steps li,#tempty,#light h3,#contact h2,#contact .two>div>p,#brief');
-  rv.forEach(e=>{const sib=e.matches('.svc,.trio>div,.steps li')?[...e.parentNode.children].indexOf(e):0;e.style.setProperty('--rd',sib*.09+'s');e.classList.add('rv')});
+  const rv=$$('.hd,#social .head h2,#social .head p,.lead,#memos .two>div:first-child>:is(h2,.big,p),.svc,.pk,.pkx>div,.why,#about h2,#about p,.trio>div,.steps li,#tempty,#light h3,#contact h2,#contact .two>div>p,#brief');
+  rv.forEach(e=>{const sib=e.matches('.svc,.pk,.trio>div,.steps li')?[...e.parentNode.children].indexOf(e):0;e.style.setProperty('--rd',sib*.09+'s');e.classList.add('rv')});
   view(rv,e=>{e.classList.add('in');setTimeout(()=>e.classList.add('done'),1900)});
   const fo=$$('.fold');fo.forEach((e,i)=>{e.style.setProperty('--rd',i%(small()?2:4)*.1+'s');e.classList.add('pre')});view(fo,e=>e.classList.remove('pre'),{rootMargin:'0px 0px 60px 0px'});
   view([$('#peek')],e=>e.classList.add('in'));
