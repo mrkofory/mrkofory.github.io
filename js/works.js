@@ -1,4 +1,4 @@
-// كل تصميم في سطر: رقم الصورة، النوع (post / yt / memo)، العنوان والعميل بالعربي والإنجليزي.
+// كل تصميم في سطر: رقم الصورة، النوع (post / yt / memo / brand)، العنوان والعميل بالعربي والإنجليزي.
 // fx = طريقة دخول البوست على المسرح. لإضافة تصميم: حط img/wNN.webp و wNNs.webp (صغيرة) و wNNb.webp (20px) وضيف سطر.
 const W=[
 [16,'post','الظاهرة الكهروضوئية','تسلا في الفيزياء','The photoelectric effect','Tesla in Physics','burst'],
@@ -71,4 +71,16 @@ const W=[
 [68,'memo','رواية التكاثر','عبد الرحمن عبد الجواد، أحياء','Reproduction Novel','Abdulrahman Abdelgwad, biology'],
 [69,'memo','العضوية','ياسر مبروك، كيمياء','Organic chemistry','Yasser Mabrouk, chemistry'],
 [71,'memo','الفيزياء الحديثة','أشرف البحيري، تسلا في الفيزياء','Modern Physics','Ashraf Elbehairy, Tesla in Physics'],
+[77,'brand','هوية إسلام رمضان الكاملة','إسلام رمضان، هوية بصرية','The full Islam Ramadan identity','Islam Ramadan, visual identity'],
+[78,'brand','الماجات','إسلام رمضان، هوية بصرية','Mugs','Islam Ramadan, visual identity'],
+[79,'brand','الأختام الرسمية وأختام التصحيح','إسلام رمضان، هوية بصرية','Official and marking stamps','Islam Ramadan, visual identity'],
+[80,'brand','الكشاكيل','إسلام رمضان، هوية بصرية','Notebooks','Islam Ramadan, visual identity'],
+[81,'brand','الأقلام','إسلام رمضان، هوية بصرية','Pens','Islam Ramadan, visual identity'],
+[82,'brand','الشهادة والكروت','إسلام رمضان، هوية بصرية','Certificate and cards','Islam Ramadan, visual identity'],
+[83,'brand','اللوجو المجسم','إسلام رمضان، هوية بصرية','The logo in 3D','Islam Ramadan, visual identity'],
+[84,'brand','الرمز: نصه خلية ونصه طبقات الأرض','إسلام رمضان، هوية بصرية','The symbol: half cell, half earth layers','Islam Ramadan, visual identity'],
+[85,'brand','أغلفة الأحياء وعلوم الأرض','إسلام رمضان، هوية بصرية','Biology and earth science covers','Islam Ramadan, visual identity'],
+[86,'brand','ليه الخلية النباتية شكلها ثابت؟','إسلام رمضان، هوية بصرية','Why does a plant cell keep its shape?','Islam Ramadan, visual identity'],
+[87,'brand','مين بينتج الطاقة جوه الخلية؟','إسلام رمضان، هوية بصرية','What makes energy inside the cell?','Islam Ramadan, visual identity'],
+[88,'brand','إيه اللي تحت رجليك؟','إسلام رمضان، هوية بصرية','What is under your feet?','Islam Ramadan, visual identity'],
 ].map(([id,kind,ta,ca,te,ce,fx])=>({id,kind,ar:[ta,ca],en:[te,ce],fx}));

@@ -7,7 +7,7 @@ const two=(w,i)=>`<span class="ar">${w.ar[i]}</span><span class="en">${w.en[i]}<
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),aid=s=>/^([\w-]{8,64}|up\/[\w-]+\.(webp|jpg))$/.test(s)?s:'';
 const plain=h=>{const t=document.createElement('textarea');t.innerHTML=h;return t.value};
 let D0={add:[],hide:[]};try{D0={...D0,...JSON.parse($('#data').textContent)}}catch(e){}
-const norm=a=>({id:+a.id,kind:['yt','memo'].includes(a.kind)?a.kind:'post',ar:a.ar.map(esc),en:a.en.map(esc),r:+a.r||1,stage:!!a.stage,big:aid(a.big),sm:aid(a.sm),blur:/^data:image\/(webp|jpeg|png);base64,[\w+/=]+$/.test(a.blur)?a.blur:'',f:aid(a.f),b:aid(a.b)});
+const norm=a=>({id:+a.id,kind:['yt','memo','brand'].includes(a.kind)?a.kind:'post',ar:a.ar.map(esc),en:a.en.map(esc),r:+a.r||1,stage:!!a.stage,big:aid(a.big),sm:aid(a.sm),blur:/^data:image\/(webp|jpeg|png);base64,[\w+/=]+$/.test(a.blur)?a.blur:'',f:aid(a.f),b:aid(a.b)});
 /* names edited from the panel */
 const ED=D0.edit||{},renamed=w=>{const e=ED[w.id];return e?{...w,ren:1,ar:[0,1].map(i=>esc(e.ar?.[i])),en:[0,1].map(i=>esc(e.en?.[i]))}:w};
 /* site texts, numbers and WhatsApp edited from the panel; the page's own text is the default */
@@ -119,12 +119,14 @@ $('#frames').innerHTML=F.map((w,i)=>`<button class="fr" data-open="${w.id}" styl
 $('#caps').innerHTML=F.map(w=>`<div><h3>${two(w,0)}</h3><p>${two(w,1)}</p></div>`).join('');
 $('#rail').innerHTML=F.map((w,i)=>`<button data-go="${i}" aria-label="${w.ar[0]}"><img src="${sm(w)}" alt="" loading="lazy"></button>`).join('');
 const fr=$$('.fr'),amb=$$('#amb div'),caps=$$('#caps div'),rail=$$('#rail button');
-/* squares that grow from scattered points until they fill the picture */
 const rnd=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
-function tilesClip(e,p,seed){const w=e.offsetWidth,h=e.offsetHeight,n=6,cw=w/n,m=Math.round(h/cw)||1,ch=h/m;let d='';
-  for(let i=0;i<n*m;i++){const q=clamp((p*1.7-rnd(i+seed*50)*.7)),k=q*.5+(q==1?.004:0);if(!q)continue;const x=(i%n+.5)*cw,y=(Math.floor(i/n)+.5)*ch;d+=`M${(x-cw*k).toFixed(1)} ${(y-ch*k).toFixed(1)}h${(cw*2*k).toFixed(1)}v${(ch*2*k).toFixed(1)}h${(-cw*2*k).toFixed(1)}z`}
-  return`path("${d||'M0 0h0v0z'}")`}
-function build(e,seed){const t0=performance.now();(function f(n){const t=clamp((n-t0)/750);e.style.clipPath=t==1?'':tilesClip(e,t,seed);if(t<1)requestAnimationFrame(f)})(t0)}
+/* reeded glass: the picture arrives as bent vertical strips that straighten until it is clear */
+function glass(e,src,n,back=''){const g=document.createElement('span');g.className='rg';g.setAttribute('aria-hidden','true');g.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${i/n*100}%;width:${100/n+.15}%"></i>`).join('');e.append(g);const S=[...g.children];S.forEach(x=>x.style.backgroundImage=`url("${src}")${back?`,url("${back}")`:''}`);
+  return p=>{g.style.visibility=p>0&&p<1?'visible':'hidden';e.classList.toggle('rgon',p<1);if(p<=0||p>=1)return;const rtl=R.dir=='rtl';S.forEach((x,i)=>{const d=rtl?n-1-i:i,q=clamp(p*1.9-d/n*.9),k=(1-q)**2,z=1-.74*k,c=(i+.5)/n;x.style.opacity=clamp(q*3.5);x.style.setProperty('--k',k.toFixed(3));x.style.backgroundSize=`${(n*100*z).toFixed(1)}% 100%`;
+    /* keep the strip's own centre fixed while it takes in more of the picture around it */
+    const u=clamp(c,.5/(n*z),1-.5/(n*z)),w=n*z;x.style.backgroundPosition=`${w==1?0:((u*w-.5)/(w-1)*100).toFixed(2)}% 0`})}}
+const pane=fr.map((e,i)=>calm||!i?null:glass(e,big(F[i]),innerWidth<=820?11:18,blur(F[i])));
+function build(e,seed){const w=by(+e.dataset.open);if(!w)return;const set=glass(e,sm(w),7,blur(w)),t0=performance.now()+(seed%4)*70;set(0);(function f(n){const t=clamp((n-t0)/1150);set(t);if(t<1)requestAnimationFrame(f);else e.querySelector('.rg').remove()})(t0)}
 let last=-1;
 function drawStage(){
   const r=stage.getBoundingClientRect(),h=innerHeight;if(!N||r.top>h||r.bottom<0)return;
@@ -134,7 +136,7 @@ function drawStage(){
     if(raw>.5)cur=i;
     e.style.visibility=p>0&&nx<1?'visible':'hidden';e.classList.toggle('p1',p==1);
     e.style.opacity=calm?p:1;
-    e.style.clipPath=calm||p==1||!p?'':tilesClip(e,p,i);
+    pane[i]?.(p);
     e.style.transform=calm?'':`scale(${1-nx*.04})`;e.firstChild.style.filter=nx?`brightness(${1-nx*.5})`:''
     e.style.pointerEvents=p==1&&nx<.5?'auto':'none';e.tabIndex=p==1&&nx<.5?0:-1;
     amb[i].style.opacity=p;
@@ -144,10 +146,10 @@ function drawStage(){
 $('#rail').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const r=stage.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(+b.dataset.go+(+b.dataset.go?.35:0))/(N-.4),behavior:calm?'auto':'smooth'})}};
 
 /* gallery: one masonry grid, filtered. Every post is an education promo, so it sits under social, educational and ads */
-const CATS={post:['social','edu','ads'],yt:['yt','edu'],memo:['edu']},KIND={post:['سوشيال ميديا','Social media'],yt:['غلاف يوتيوب','YouTube cover'],memo:['غلاف مذكرة','Booklet cover']};
-const BEST=[72,70,76,42,71,75,67,61,74,69,73,66,68,57,44,16,56,47,52,59,62,49,50,46,45,58,48,51,43,55,63,12,36,20,26,39,22,30,32,15,41],rank=w=>{if(w.big)return-1;const i=BEST.indexOf(w.id);return i<0?99:i};
+const CATS={post:['social','edu','ads'],yt:['yt','edu'],memo:['edu'],brand:['brand']},KIND={post:['سوشيال ميديا','Social media'],yt:['غلاف يوتيوب','YouTube cover'],memo:['غلاف مذكرة','Booklet cover'],brand:['هوية بصرية','Brand identity']};
+const BEST=[77,72,70,79,76,42,71,75,67,61,74,69,73,66,68,57,44,16,56,47,52,59,62,49,50,46,45,58,48,51,43,55,63,12,36,20,26,39,22,30,32,15,41],rank=w=>{if(w.big)return-1;const i=BEST.indexOf(w.id);return i<0?99:i};
 const G=[...W].sort((a,b)=>rank(a)-rank(b)),grid=$('#grid'),PAGE=12;let filter='all',limit=PAGE,pre=[];
-const RATIO={71: 1.448, 46: 1.522, 47: 1.433, 48: 1.448, 49: 1.423, 53: 0.707, 54: 0.707, 55: 1.433, 56: 1.433, 57: 1.433, 58: 1.433, 59: 1.433, 60: 1.778, 61: 1.778, 62: 1.778, 63: 1.778, 64: 0.707, 65: 0.707};
+const RATIO={77: 1.5, 78: 1.5, 79: 1.5, 80: 1.5, 81: 1.5, 82: 1.5, 83: 1.5, 84: 1.5, 85: 1.5, 86: 0.8, 87: 0.8, 88: 0.8, 71: 1.448, 46: 1.522, 47: 1.433, 48: 1.448, 49: 1.423, 53: 0.707, 54: 0.707, 55: 1.433, 56: 1.433, 57: 1.433, 58: 1.433, 59: 1.433, 60: 1.778, 61: 1.778, 62: 1.778, 63: 1.778, 64: 0.707, 65: 0.707};
 const dims=w=>RATIO[w.id]?[560,Math.round(560/RATIO[w.id])]:[560,w.big?Math.round(560/w.r):w.kind=='yt'?315:w.kind=='memo'?391:w.id==11?700:560];
 const tile=w=>`<button class="w${calm?'':' pre'}" data-open="${w.id}"><img src="${sm(w)}" alt="${w.ar.join('، ')}" loading="lazy" width="${dims(w)[0]}" height="${dims(w)[1]}"><span class="c"><em><span class="ar">${KIND[w.kind][0]}</span><span class="en">${KIND[w.kind][1]}</span></em>${two(w,0)}<small>${two(w,1)}</small></span></button>`;
 const matches=()=>G.filter(w=>filter=='all'||(CATS[w.kind]||[]).includes(filter));
@@ -215,7 +217,7 @@ function drawAbout(){
 const measure=()=>{key='';kick()};
 let dirty=true;const kick=()=>dirty=true;
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',measure);
-const secs=['social','cases','services','packs','about','contact'].map(i=>$('#'+i)),la=$$('#links a');
+const secs=['social','cases','brand','services','packs','about','contact'].map(i=>$('#'+i)),la=$$('#links a');
 function onScroll(){if(calm)drawWall(0);drawStage();unveil();drawDock();if(!calm)drawAbout();$('#nav').classList.toggle('on',scrollY>40);$('#bub').classList.toggle('away',scrollY<200);if(scrollY>innerHeight*.6)$('#bub').classList.add('quiet');let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});la.forEach((a,i)=>a.classList.toggle('cur',i==c));heroOn=scrollY<innerHeight*1.100}
 function loop(n){if(dirty){dirty=false;onScroll()}if(!calm||dirty)drawWall(n);if(heroOn)drawReed(n);
   if(!calm||drag!=null||bt!=br){br+=(bt+(drag==null&&!open&&!calm?Math.sin(n/1600)*9:0)-br)*.08;book.style.setProperty('--r',br+'deg')}
@@ -235,14 +237,16 @@ $('#lbx').onclick=()=>lb.close();$('#lbp').onclick=()=>step(-1);$('#lbn').onclic
 lb.onclick=e=>{if(e.target==lb||e.target.tagName=='FIGURE')lb.close()};
 lb.onkeydown=e=>{const d=R.dir=='rtl'?-1:1;if(e.key=='ArrowRight')step(d);if(e.key=='ArrowLeft')step(-d)};
 let tx=null;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)step(d<0?1:-1)});
-$('#lbw').onclick=()=>{const w=set[at];lb.close();$('#case').close();if(!$('#c-desc').value)$('#c-desc').value=(R.lang=='ar'?'عايز تصميم زي: ':'I want a design like: ')+plain(w[R.lang][0]);start(w.kind=='yt'?'yt':w.kind=='memo'?'edu':'social')};
+$('#lbw').onclick=()=>{const w=set[at];lb.close();$('#case').close();if(!$('#c-desc').value)$('#c-desc').value=(R.lang=='ar'?'عايز تصميم زي: ':'I want a design like: ')+plain(w[R.lang][0]);start(w.kind=='yt'?'yt':w.kind=='memo'?'edu':w.kind=='brand'?'identity':'social')};
 
 
 /* case studies */
 let caseSet=W;const cd=$('#case'),C=CONTENT.cases.map(c=>({...c,list:c.works.map(by).filter(Boolean)})).filter(c=>c.list.length);
 const t2=a=>`<span class="ar">${a[0]}</span><span class="en">${a[1]}</span>`;
 const pics=c=>[...(c.extra||[]).map(x=>({s:x})),...c.list.map(w=>({s:sm(w),id:w.id,w}))];
-$('#caselist').innerHTML=C.map((c,i)=>{const p=pics(c);return`<button class="fold f${i%4}" data-case="${i}"><span class="no" dir="ltr">${String(i+1).padStart(2,'0')}</span><i class="bk"></i>${[2,1,0].map(j=>p[j]?`<img class="c${j}" src="${p[j].s}" alt="" loading="lazy">`:'').join('')}<span class="ft"><em>${t2(c.cat)}</em><b>${t2(c.t)}</b><u>${t2(['شوف المشروع','View project'])}</u></span></button>`}).join('');
+const cnt=n=>t2([n==2?'تصميمين':n+(n<11?' تصميمات':' تصميم'),n+' designs']);
+const fold=c=>{const i=C.indexOf(c),p=pics(c);return`<button class="fold f${i%4}" data-case="${i}"><i class="bk"></i>${[2,1,0].map(j=>p[j]?`<img class="c${j}" src="${p[j].s}" alt="" loading="lazy">`:'').join('')}<span class="ft"><b>${t2(c.t)}</b><span class="n">${cnt(c.list.length)}</span><u>${t2(['شوف المشروع','View project'])}</u></span></button>`};
+$('#caselist').innerHTML=CONTENT.groups.map(g=>{const l=C.filter(c=>c.group==g.id);return l.length?`<div class="cg"><div class="ch"><h3>${t2(g.t)}</h3><p>${t2(g.d)}</p></div><div class="cf">${l.map(fold).join('')}</div></div>`:''}).join('');
 if(!C.length){$('#cases').hidden=true;$('#links a[href="#cases"]').hidden=true}
 function openCase(i,from){const c=C[i];caseSet=c.list;
   const F=[['goal','هدف المشروع','Objective'],['idea','الفكرة','Creative concept'],['exec','التنفيذ','Design execution'],['result','النتيجة البصرية','Final visual result'],['more','تطبيقات إضافية','Additional applications']];
@@ -250,8 +254,9 @@ function openCase(i,from){const c=C[i];caseSet=c.list;
   cd.innerHTML=`<div class="cin"><button class="cx" aria-label="إغلاق / Close">×</button><em>${t2(c.cat)}</em><h2 id="case-t">${t2(c.t)}</h2><div class="fan" style="--n:${fan.length}">${fan.map((x,j)=>`<${x.id?'button data-open="'+x.id+'"':'span'} style="--a:${j-m};--j:${j}"><img src="${x.s}" alt="${x.w?x.w.ar.join('، '):''}"></${x.id?'button':'span'}>`).join('')}</div><dl>${F.map(([k,a,e])=>`<div><dt>${t2([a,e])}</dt><dd>${t2(c[k])}</dd></div>`).join('')}</dl>${c.extra?`<div class="cimg">${c.extra.map(x=>`<img src="${x}" alt="" loading="lazy">`).join('')}</div>`:''}<div class="cimg">${c.list.map(w=>`<button data-open="${w.id}"><img src="${sm(w)}" alt="${w.ar.join('، ')}" loading="lazy"></button>`).join('')}</div><button class="btn" id="cgo">${t2(['عايز مشروع زي ده','Start a project like this'])}</button></div>`;
   cd.showModal();cd.scrollTop=0;
   if(!calm&&from){const b=cd.getBoundingClientRect();cd.animate([{clipPath:`inset(${Math.max(0,from.top-b.top)}px ${Math.max(0,b.right-from.right)}px ${Math.max(0,b.bottom-from.bottom)}px ${Math.max(0,from.left-b.left)}px round 24px)`},{clipPath:'inset(0 0 0 0 round 0)'}],{duration:650,easing:'cubic-bezier(.75,0,.15,1)'})}
-  $('.cx').onclick=()=>cd.close();$('#cgo').onclick=()=>{cd.close();start('edu')}}
-$('#caselist').onclick=e=>{const b=e.target.closest('[data-case]');if(b)openCase(+b.dataset.case,b.getBoundingClientRect())};
+  $('.cx').onclick=()=>cd.close();$('#cgo').onclick=()=>{cd.close();start(c.id=='islamid'?'identity':'edu')}}
+$('#idmore').dataset.case=C.findIndex(c=>c.id=='islamid');$('#idmore').hidden=$('#idmore').dataset.case<0;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)openCase(+b.dataset.case,b.getBoundingClientRect())});
 
 /* testimonials and logos come from content.js; nothing is shown that was not added there */
 const T=CONTENT.testimonials;

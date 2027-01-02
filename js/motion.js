@@ -45,7 +45,7 @@ $$('.pad h2').forEach((h,k)=>{const d=document.createElement('div');d.className=
 const chip='M4 23a10 10 0 0 1 10-10h8a8 8 0 0 1 0 16h-6a5 5 0 0 1 0-10M42 23a10 10 0 0 1-10 10h-8';
 const rules=['#cases','#words'].map(s=>{const r=document.createElement('div');r.className='rule';r.setAttribute('aria-hidden','true');r.innerHTML=`<svg viewBox="0 0 184 46">${[0,46,92,138].map((x,i)=>`<path transform="translate(${x}) rotate(${i%2*180} 23 23)" d="${chip}"/>`).join('')}</svg><u></u>`;$(s).prepend(r);return r});
 if(!calm){
-  const rv=$$('.hd,#social .head h2,#social .head p,.lead,#memos .two>div:first-child>:is(h2,.big,p),.svc,.pk,.pkx>div,.why,#about h2,#about p,.trio>div,.steps li,#tempty,#light h3,#contact h2,#contact .two>div>p,#brief');
+  const rv=$$('.hd,#social .head h2,#social .head p,.lead,#memos .two>div:first-child>:is(h2,.big,p),.svc,.sh,.idrow>div,.pk,.pkx>div,.why,#about h2,#about p,.trio>div,.steps li,#tempty,#light h3,#contact h2,#contact .two>div>p,#brief');
   rv.forEach(e=>{const sib=e.matches('.svc,.pk,.trio>div,.steps li')?[...e.parentNode.children].indexOf(e):0;e.style.setProperty('--rd',sib*.09+'s');e.classList.add('rv')});
   view(rv,e=>{e.classList.add('in');setTimeout(()=>e.classList.add('done'),1900)});
   const fo=$$('.fold');fo.forEach((e,i)=>{e.style.setProperty('--rd',i%(small()?2:4)*.1+'s');e.classList.add('pre')});view(fo,e=>e.classList.remove('pre'),{rootMargin:'0px 0px 60px 0px'});
