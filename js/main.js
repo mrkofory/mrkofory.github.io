@@ -145,9 +145,9 @@ $('#rail').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const r=stage
 
 /* gallery: one masonry grid, filtered. Every post is an education promo, so it sits under social, educational and ads */
 const CATS={post:['social','edu','ads'],yt:['yt','edu'],memo:['edu']},KIND={post:['سوشيال ميديا','Social media'],yt:['غلاف يوتيوب','YouTube cover'],memo:['غلاف مذكرة','Booklet cover']};
-const BEST=[42,61,57,44,16,56,47,52,59,62,49,50,46,45,58,48,51,43,55,63,12,36,20,26,39,22,9,30,32,15,41],rank=w=>{if(w.big)return-1;const i=BEST.indexOf(w.id);return i<0?99:i};
+const BEST=[72,70,76,42,71,75,67,61,74,69,73,66,68,57,44,16,56,47,52,59,62,49,50,46,45,58,48,51,43,55,63,12,36,20,26,39,22,30,32,15,41],rank=w=>{if(w.big)return-1;const i=BEST.indexOf(w.id);return i<0?99:i};
 const G=[...W].sort((a,b)=>rank(a)-rank(b)),grid=$('#grid'),PAGE=12;let filter='all',limit=PAGE,pre=[];
-const RATIO={46: 1.522, 47: 1.433, 48: 1.448, 49: 1.423, 53: 0.707, 54: 0.707, 55: 1.433, 56: 1.433, 57: 1.433, 58: 1.433, 59: 1.433, 60: 1.778, 61: 1.778, 62: 1.778, 63: 1.778, 64: 0.707, 65: 0.707};
+const RATIO={71: 1.448, 46: 1.522, 47: 1.433, 48: 1.448, 49: 1.423, 53: 0.707, 54: 0.707, 55: 1.433, 56: 1.433, 57: 1.433, 58: 1.433, 59: 1.433, 60: 1.778, 61: 1.778, 62: 1.778, 63: 1.778, 64: 0.707, 65: 0.707};
 const dims=w=>RATIO[w.id]?[560,Math.round(560/RATIO[w.id])]:[560,w.big?Math.round(560/w.r):w.kind=='yt'?315:w.kind=='memo'?391:w.id==11?700:560];
 const tile=w=>`<button class="w${calm?'':' pre'}" data-open="${w.id}"><img src="${sm(w)}" alt="${w.ar.join('، ')}" loading="lazy" width="${dims(w)[0]}" height="${dims(w)[1]}"><span class="c"><em><span class="ar">${KIND[w.kind][0]}</span><span class="en">${KIND[w.kind][1]}</span></em>${two(w,0)}<small>${two(w,1)}</small></span></button>`;
 const matches=()=>G.filter(w=>filter=='all'||(CATS[w.kind]||[]).includes(filter));
@@ -185,7 +185,12 @@ const BK=[
  {id:59,f:'sciences-front',b:'sciences-back',s:'#123845',ar:'مذكرة «العلوم المتكاملة»، يوسف حاتم.',en:'“Integrated sciences”, Youssef Hatem.'},
  {id:64,f:'kelvin-front',b:'',s:'#2d6774',ar:'مذكرة «كلفن»، علوم وفيزياء.',en:'“Kelvin”, Science and physics.'},
  {id:65,f:'chemistry-front',b:'',s:'#3a140a',ar:'مذكرة «أساسيات كيميا»، مستر كفوري.',en:'“Chemistry basics”, Mr Kofory.'},
- {id:9,f:'book',b:'',s:'#075074',ar:'مذكرة «1000 سؤال» في الكيمياء العضوية لمستر أحمد الحناوي: الغلاف والبوست بنفس الهوية.',en:'“1000 Questions”, an organic chemistry booklet for Mr Ahmed Elhenawy. The cover and the post share one identity.'}];
+ {id:70,f:'tafra-front',b:'tafra-back',s:'#0b1a30',ar:'مذكرة «طفرة» في الأحياء وعلوم الأرض لمستر إسلام رمضان: وش من زجاج ملوّن بيخرج منه الصخر، والمدرس على الضهر.',en:'“Tafra”, a biology and earth sciences booklet for Mr Islam Ramadan: a coloured glass face breaking into rock, with the teacher on the back.'},
+ {id:66,f:'kareem1-front',b:'kareem1-back',s:'#e9a9b8',ar:'مذكرة التكاثر لمستر كريم صابر: جنين جوه بالونة، وساعة رملية على شكل الرحم في الضهر.',en:'The reproduction booklet for Mr Kareem Saber: a baby inside a balloon, and an hourglass shaped like a womb on the back.'},
+ {id:67,f:'kareem2-front',b:'kareem2-back',s:'#0b1733',ar:'مذكرة الدعامة والحركة والهرمونات لمستر كريم صابر: جمجمة آلية شفافة ويد آلية على خلفية كحلي.',en:'The support, movement and hormones booklet for Mr Kareem Saber: a transparent mechanical skull and hand on navy.'},
+ {id:68,f:'novel-front',b:'novel-back',s:'#3cc4e4',ar:'مذكرة «رواية التكاثر» لمستر عبد الرحمن عبد الجواد: جنين منوّر وسط ورد فيروزي.',en:'“Reproduction Novel”, a biology booklet for Mr Abdulrahman Abdelgwad: a glowing baby among turquoise flowers.'},
+ {id:69,f:'organic-front',b:'organic-back',s:'#4a0814',ar:'مذكرة «العضوية» لمستر ياسر مبروك، كيمياء: المدرس ماسك الدورق وحواليه رموز المركبات.',en:'“Organic chemistry” for Mr Yasser Mabrouk: the teacher holds a flask, circled by compound symbols.'},
+ {id:71,f:'modern-front',b:'modern-back',s:'#e53935',ar:'مذكرة «الفيزياء الحديثة» لمستر أشرف البحيري: وش آلي بعيون حمرا، والمدرس على الضهر.',en:'“Modern Physics” for Mr Ashraf Elbehairy: a mechanical face with red eyes, and the teacher on the back.'}];
 const B=W.filter(w=>w.kind=='memo').map(w=>{const k=BK.find(k=>k.id==w.id);return k&&!w.ren?{...k,w,f:`img/${k.f}.webp`,b:k.b&&`img/${k.b}.webp`}:{id:w.id,w,f:k?`img/${k.f}.webp`:blob(w.f||w.big),b:k?k.b&&`img/${k.b}.webp`:w.b?blob(w.b):'',s:k?k.s:'#06305a',ar:`مذكرة «${w.ar[0]}»${w.ar[1]?'، '+w.ar[1]:''}.`,en:`“${w.en[0]}”${w.en[1]?', '+w.en[1]:''}.`}});
 $('.picks').innerHTML=B.map((k,i)=>`<button class="mini" data-book="${i}"><img src="${k.f}" alt="" loading="lazy"><span>${two(k.w,0)}</span></button>`).join('');
 function pick(i,spin){const k=B[i],go=()=>{$('#bk-f').src=k.f;$('#book .back').style.backgroundImage=k.b?`url(${k.b})`:'none';book.style.setProperty('--sp',k.s)};
