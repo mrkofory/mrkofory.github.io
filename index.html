@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>مستر كفوري</title>
+<title>مستر كفوري | مصمم جرافيك — سوشيال ميديا وهوية بصرية</title>
 <meta name="claude:search" content="Bilingual Arabic and English portfolio website for a graphic designer. Visitors browse social media posts, YouTube covers and study booklets, open each design full screen, switch language and night mode, and start a WhatsApp chat from a popup form. Deep blue glass look, a lit portrait with posters orbiting it, and a scroll-driven stage where every poster enters with its own animation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="مستر كفوري، مصمم جرافيك متخصص في تصميمات السوشيال ميديا والهوية البصرية">
+<meta name="description" content="Mustafa Elkofory (MR KOFORY), graphic designer: social media design, visual identity, educational design and advertising visuals. مصمم جرافيك لمصر والخليج.">
 <meta name="repo" content="mrkofory/mrkofory.github.io">
 <link rel="canonical" href="https://mrkofory.github.io/">
 <meta property="og:type" content="website">
@@ -16,20 +16,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo.svg">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#050b1f">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Mustafa Elkofory", "alternateName": ["MR KOFORY", "مستر كفوري"], "jobTitle": "Graphic Designer", "url": "https://mrkofory.github.io/", "image": "https://mrkofory.github.io/img/og.jpg", "knowsAbout": ["Social media design", "Visual identity", "Educational design", "Advertising design", "YouTube thumbnails"], "knowsLanguage": ["ar", "en"]}}</script>
 <link rel="preload" href="fonts/Hasti-HeavyRD.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>try{const r=document.documentElement,s=localStorage;r.dataset.theme=s.kTheme||'dark';if(s.kLang=='en'){r.lang='en';r.dir='ltr'}}catch(e){}</script>
+<link rel="stylesheet" href="css/motion.css">
+<script>try{const r=document.documentElement,s=localStorage;r.dataset.theme=s.kTheme||'dark';const q=new URLSearchParams(location.search).get('lang');if((q||s.kLang)=='en'){r.lang='en';r.dir='ltr'}}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#social"><span class="ar">انتقل للشغل</span><span class="en">Skip to the work</span></a>
 <div id="intro" aria-hidden="true"><b><span class="ar">كف&zwj;<i></i>&zwj;وري</span><span class="en">MR KOFORY</span></b></div>
 
 <header id="nav">
   <a class="logo" href="#top" aria-label="مستر كفوري"></a>
   <nav id="links">
-    <a href="#social"><span class="ar">سوشيال ميديا</span><span class="en">Social media</span></a>
-    <a href="#memos"><span class="ar">مذكرات</span><span class="en">Booklets</span></a>
-    <a href="#about"><span class="ar">أبوت مي</span><span class="en">About me</span></a>
+    <a href="#social"><span class="ar">الأعمال</span><span class="en">Work</span></a>
+    <a href="#cases"><span class="ar">المشاريع</span><span class="en">Projects</span></a>
+    <a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
+    <a href="#about"><span class="ar">عني</span><span class="en">About</span></a>
     <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
   </nav>
   <div class="tools">
@@ -41,19 +49,18 @@
 
 <main id="top">
 <section id="hero">
-  <div class="rays" aria-hidden="true"></div>
-  <canvas id="dust" aria-hidden="true"></canvas>
+  <canvas id="reed" aria-hidden="true"></canvas>
   <div class="scene">
-    <svg class="star4" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 32 68 46 100 50 68 54 54 68 50 100 46 68 32 54 0 50 32 46 46 32 50 0Z"/></svg>
-    <div id="orbit"></div>
-    <div class="me"><img src="img/me.webp" width="1024" height="994" alt="مستر كفوري"><div class="lit" aria-hidden="true"></div></div>
+    <div class="me"><img src="img/me-new.webp" width="1024" height="994" alt="مستر كفوري"></div>
   </div>
   <div class="who">
-    <h1><span class="ar"><span>مستر</span><span class="k" data-k="1.05" aria-label="كفوري"><span aria-hidden="true">كف&zwj;<i></i>&zwj;وري</span></span></span><span class="en"><span>Mr</span><span>Kofory</span></span></h1>
-    <p data-t="tag"><span class="ar">مصمم جرافيك متخصص في تصميمات السوشيال ميديا وبناء الهوية البصرية.</span><span class="en">Graphic designer for social media and visual identity.</span></p>
+    <p class="eyebrow"><span class="ar">مصمم جرافيك ومبدع بصري</span><span class="en">Graphic Designer &amp; Visual Creative</span></p>
+    <h1><span class="ar"><span>مستر</span><span class="k" data-k="1.05" aria-label="كفوري"><span aria-hidden="true">كف&zwj;<i></i>&zwj;وري</span></span></span><span class="en"><span>MR</span><span>KOFORY</span></span></h1>
+    <p class="headline"><span class="ar">بنحوّل الأفكار لتصميمات بتلفت الانتباه وتسيب أثر.</span><span class="en">Turning Ideas Into Powerful Visual Experiences.</span></p>
+    <p class="desc" data-t="tag"><span class="ar">بساعد البراندات والشركات والمدرسين يبنوا حضور بصري أقوى بتصميمات سوشيال ميديا إبداعية، وهوية بصرية، وإعلانات مدروسة.</span><span class="en">I help brands, businesses, and educators build a stronger visual presence through creative social media design, visual identity, and strategic advertising visuals.</span></p>
     <div class="cta">
-      <a class="btn" href="#social"><span class="ar">شوف الشغل</span><span class="en">See the work</span></a>
-      <button class="btn glass" data-wa><span class="ar">ابدأ مشروعك</span><span class="en">Start a project</span></button>
+      <a class="btn" href="#social"><span class="ar">استكشف أعمالي</span><span class="en">Explore My Work</span></a>
+      <button class="btn glass" data-wa><span class="ar">ابدأ مشروعك</span><span class="en">Start a Project</span></button>
     </div>
     <ul class="nums">
       <li><b dir="ltr">+<span data-s="designs" data-n="1000">1000</span></b><span class="ar">ديزاين</span><span class="en">designs</span></li>
@@ -66,6 +73,7 @@
 
 <section id="social">
   <div class="wrap head">
+    <div id="land" aria-hidden="true"><svg viewBox="0 0 120 90"><path d="M8 20c34-16 62 4 46 24-12 15-34 2-22-12 16-18 52-4 72 32"/><path d="M84 62l21 4 3-22"/></svg><svg viewBox="0 0 90 120"><path d="M60 6c26 24 8 52-14 46-20-6-8-32 8-22 20 12 10 50-14 78"/><path d="M28 86l11 23 21-14"/></svg></div>
     <h2><span class="ar">سوشيال <span class="k hl" data-k="1.9" aria-label="ميديا"><span aria-hidden="true">مي&zwj;<i></i>&zwj;ديا</span></span></span><span class="en">Social <span class="hl">media</span></span></h2>
     <p data-t="social"><span class="ar">كل بوست له فكرته، وكل فكرة ليها دخلتها. انزل واتفرج.</span><span class="en">Every post has its own idea, and every idea makes its own entrance. Scroll.</span></p>
   </div>
@@ -76,13 +84,26 @@
     <div id="rail"></div>
   </div></div>
   <div class="wrap">
-    <div class="tabs" role="group" aria-label="Filter">
-      <button data-f="all" aria-pressed="true"><span class="ar">الكل</span><span class="en">All</span></button>
-      <button data-f="post" aria-pressed="false"><span class="ar">بوستات</span><span class="en">Posts</span></button>
-      <button data-f="yt" aria-pressed="false"><span class="ar">أغلفة يوتيوب</span><span class="en">YouTube covers</span></button>
+    <div class="tabs" role="group" aria-label="Filter / تصنيف">
+      <button data-f="all" aria-pressed="true"><span class="ar">كل المشاريع</span><span class="en">All Projects</span></button>
+      <button data-f="social" aria-pressed="false"><span class="ar">سوشيال ميديا</span><span class="en">Social Media</span></button>
+      <button data-f="edu" aria-pressed="false"><span class="ar">تصميم تعليمي</span><span class="en">Educational Design</span></button>
+      <button data-f="brand" aria-pressed="false"><span class="ar">هوية بصرية</span><span class="en">Brand Identity</span></button>
+      <button data-f="yt" aria-pressed="false"><span class="ar">أغلفة يوتيوب</span><span class="en">YouTube Covers</span></button>
+      <button data-f="ads" aria-pressed="false"><span class="ar">حملات إعلانية</span><span class="en">Advertising Campaigns</span></button>
+      <button data-f="food" aria-pressed="false"><span class="ar">أكل ومطاعم</span><span class="en">Food &amp; Restaurants</span></button>
     </div>
-    <div id="posts"></div>
-    <div id="yt"></div>
+    <div id="grid"></div>
+    <div id="none" hidden><p><span class="ar">نماذج القسم ده لسه ما اتضافتش على الموقع. ابعتلي تفاصيل مشروعك ونتكلم فيه.</span><span class="en">Samples for this category aren’t on the site yet. Tell me about your project and let’s talk.</span></p><button class="btn" data-wa><span class="ar">ابدأ مشروعك</span><span class="en">Start a Project</span></button></div>
+    <p class="center"><button class="btn glass line" id="more"><span class="ar">شوف أعمال أكتر</span><span class="en">Show more work</span></button></p>
+  </div>
+</section>
+
+<section id="cases" class="pad">
+  <div class="wrap">
+    <h2><span class="ar">أبرز المشاريع</span><span class="en">Featured projects</span></h2>
+    <p class="lead"><span class="ar">من الفكرة للتنفيذ. افتح أي مشروع وشوف تفاصيله.</span><span class="en">From idea to execution. Open a project to see the details.</span></p>
+    <div id="caselist"></div>
   </div>
 </section>
 
@@ -94,6 +115,7 @@
       <p id="bk-t"></p>
       <p><span class="ar">لفّ المذكرة بإيدك وشوف الوش والضهر، ودوس عليها تفتح.</span><span class="en">Drag to turn it and see front and back. Tap to open it.</span></p>
       <div class="picks"></div>
+      <div class="bkctl"><button class="btn glass line" id="bk-turn"><span class="ar">لفّ المذكرة</span><span class="en">Turn it over</span></button><button class="btn glass line" id="bk-open"><span class="ar">افتح / اقفل</span><span class="en">Open / close</span></button></div>
       <button class="btn" id="bk-full"><span class="ar">شوف التصميم كامل</span><span class="en">See the full design</span></button>
     </div>
     <div id="bookbox"><div id="book" role="button" tabindex="0" aria-label="افتح المذكرة / Open the booklet">
@@ -105,14 +127,26 @@
   </div>
 </section>
 
+<section id="services" class="pad">
+  <div class="wrap"><h2><span class="ar">الخدمات</span><span class="en">Services</span></h2><div class="svcs"><article class="svc"><span class="no" dir="ltr">01</span><h3><span class="ar">تصميم السوشيال ميديا</span><span class="en">Social Media Design</span></h3><p><span class="ar">تصميمات بتوقّف السكرول وبتوصّل عرضك بوضوح.</span><span class="en">Designs that stop the scroll and make your offer clear.</span></p><ul><li><span class="ar">بوستات سوشيال ميديا</span><span class="en">Social media posts</span></li><li><span class="ar">تصميمات إعلانية</span><span class="en">Advertising creatives</span></li><li><span class="ar">حملات تسويقية</span><span class="en">Marketing campaigns</span></li><li><span class="ar">تصميمات ترويجية</span><span class="en">Promotional designs</span></li><li><span class="ar">أنظمة بصرية للسوشيال</span><span class="en">Social media visual systems</span></li></ul><div class="exs"><button class="ex" data-open="16" aria-label="عرض النموذج / View example"><img src="img/w16s.webp" alt="" loading="lazy"></button><button class="ex" data-open="25" aria-label="عرض النموذج / View example"><img src="img/w25s.webp" alt="" loading="lazy"></button><button class="ex" data-open="20" aria-label="عرض النموذج / View example"><img src="img/w20s.webp" alt="" loading="lazy"></button></div><button class="btn glass line" data-wa="social"><span class="ar">اطلب الخدمة دي</span><span class="en">Request this service</span></button></article><article class="svc"><span class="no" dir="ltr">02</span><h3><span class="ar">الهوية البصرية</span><span class="en">Visual Identity</span></h3><p><span class="ar">شكل ثابت ومميز يخلي الناس تعرفك من أول نظرة.</span><span class="en">A consistent, distinct look people recognise at once.</span></p><ul><li><span class="ar">تصميم اللوجو</span><span class="en">Logo design</span></li><li><span class="ar">هوية البراند</span><span class="en">Brand identity</span></li><li><span class="ar">أنظمة الألوان</span><span class="en">Color systems</span></li><li><span class="ar">أنظمة الخطوط</span><span class="en">Typography systems</span></li><li><span class="ar">تطبيقات الهوية</span><span class="en">Brand applications</span></li></ul><div class="exs"></div><button class="btn glass line" data-wa="identity"><span class="ar">اطلب الخدمة دي</span><span class="en">Request this service</span></button></article><article class="svc"><span class="no" dir="ltr">03</span><h3><span class="ar">التصميم التعليمي</span><span class="en">Educational Design</span></h3><p><span class="ar">تصميمات للمدرسين والمحاضرين بتقدّم المادة والشخص باحتراف.</span><span class="en">Design for teachers and instructors that presents both subject and person professionally.</span></p><ul><li><span class="ar">سوشيال ميديا تعليمي</span><span class="en">Educational social media</span></li><li><span class="ar">براندنج للمدرسين</span><span class="en">Teacher branding</span></li><li><span class="ar">حملات تعليمية</span><span class="en">Educational campaigns</span></li><li><span class="ar">أغلفة مذكرات وورق عمل</span><span class="en">Booklet and worksheet covers</span></li><li><span class="ar">أنظمة بصرية تعليمية</span><span class="en">Educational visual systems</span></li></ul><div class="exs"><button class="ex" data-open="12" aria-label="عرض النموذج / View example"><img src="img/w12s.webp" alt="" loading="lazy"></button><button class="ex" data-open="9" aria-label="عرض النموذج / View example"><img src="img/w9s.webp" alt="" loading="lazy"></button><button class="ex" data-open="41" aria-label="عرض النموذج / View example"><img src="img/w41s.webp" alt="" loading="lazy"></button></div><button class="btn glass line" data-wa="edu"><span class="ar">اطلب الخدمة دي</span><span class="en">Request this service</span></button></article><article class="svc"><span class="no" dir="ltr">04</span><h3><span class="ar">يوتيوب والإعلانات</span><span class="en">YouTube &amp; Advertising</span></h3><p><span class="ar">أغلفة وإعلانات واضحة وجذابة حتى على شاشة الموبايل.</span><span class="en">Thumbnails and ads that stay clear and inviting on a phone screen.</span></p><ul><li><span class="ar">أغلفة يوتيوب</span><span class="en">YouTube thumbnails</span></li><li><span class="ar">تصميمات القناة</span><span class="en">YouTube channel graphics</span></li><li><span class="ar">حملات إعلانية</span><span class="en">Advertising campaigns</span></li><li><span class="ar">تصميمات ترويجية</span><span class="en">Promotional creatives</span></li></ul><div class="exs"><button class="ex" data-open="36" aria-label="عرض النموذج / View example"><img src="img/w36s.webp" alt="" loading="lazy"></button><button class="ex" data-open="39" aria-label="عرض النموذج / View example"><img src="img/w39s.webp" alt="" loading="lazy"></button><button class="ex" data-open="32" aria-label="عرض النموذج / View example"><img src="img/w32s.webp" alt="" loading="lazy"></button></div><button class="btn glass line" data-wa="yt"><span class="ar">اطلب الخدمة دي</span><span class="en">Request this service</span></button></article></div></div>
+</section>
+
 <section id="about">
   <div class="wrap two">
     <div>
       <h2><span class="ar"><span class="k hl" data-k="1.5" aria-label="أبوت"><span aria-hidden="true">أب&zwj;<i></i>&zwj;وت</span></span> مي</span><span class="en">About <span class="hl">me</span></span></h2>
-      <p class="big" data-t="bio1"><span class="ar">أنا مصطفى الكفوري، مصمم جرافيك متخصص في تصميمات السوشيال ميديا وبناء الهوية البصرية.</span><span class="en">I’m Mustafa Elkofory, a graphic designer specialising in social media design and visual identity.</span></p>
-      <p data-t="bio2"><span class="ar">بساعد البراندات، الشركات، والمدرسين إنهم يظهروا بشكل احترافي ومميز من خلال تصميمات إبداعية تجمع بين قوة الفكرة، جمال التفاصيل، والهدف التسويقي.</span><span class="en">I help brands, companies and teachers look professional and distinct, with creative work that joins a strong idea, beautiful detail and a marketing goal.</span></p>
-      <p data-t="bio3"><span class="ar">هدفي إني أحوّل كل فكرة لتجربة بصرية مميزة تساعد عملائي على التميز والمنافسة وتحقيق حضور أقوى على السوشيال ميديا.</span><span class="en">My goal is to turn every idea into a visual experience that helps my clients stand out, compete and build a stronger presence on social media.</span></p>
+      <p class="big" data-t="bio1"><span class="ar">أنا مصطفى الكفوري، مصمم جرافيك متخصص في تصميمات السوشيال ميديا والهوية البصرية.</span><span class="en">I’m Mustafa Elkofory, a Graphic Designer specialized in Social Media Design and Visual Identity.</span></p>
+      <p data-t="bio2"><span class="ar">بساعد البراندات والشركات والمدرسين يحوّلوا أفكارهم لتجارب بصرية قوية.</span><span class="en">I help brands, businesses, and educators transform their ideas into powerful visual experiences.</span></p>
+      <p data-t="bio3"><span class="ar">طريقتي بتجمع التفكير الإبداعي، والحكي البصري، والاهتمام بالتفاصيل، والأهداف التسويقية، علشان التصميم ما يبقاش شكله حلو وبس، لكن يتكلم ويوصل ويأثر.</span><span class="en">My approach combines creative thinking, visual storytelling, attention to detail, and marketing objectives to create designs that don’t just look good — they communicate, connect, and make an impact.</span></p>
     </div>
+    <figure class="portrait"><img src="img/me-new.webp" alt="مصطفى الكفوري / Mustafa Elkofory" width="1024" height="994" loading="lazy"></figure>
+  </div>
+  <div class="wrap trio">
+    <div><h3><span class="ar">فلسفتي</span><span class="en">Design philosophy</span></h3><p><span class="ar">التصميم الناجح هو اللي يخدم هدف: يلفت، ويوصّل، ويتفكر.</span><span class="en">Good design serves a goal: it gets noticed, gets understood and gets remembered.</span></p></div>
+    <div><h3><span class="ar">خبرتي الأساسية</span><span class="en">Core expertise</span></h3><p><span class="ar">سوشيال ميديا، هوية بصرية، تصميم تعليمي، وحملات إعلانية.</span><span class="en">Social media, visual identity, educational design and advertising campaigns.</span></p></div>
+    <div><h3><span class="ar">طريقتي</span><span class="en">Creative approach</span></h3><p><span class="ar">أفهم الجمهور الأول، أدوّر على فكرة واحدة واضحة، وبعدها أظبط كل تفصيلة.</span><span class="en">Understand the audience first, find one clear idea, then refine every detail.</span></p></div>
+  </div>
+  <div class="wrap two pillwrap">
     <ul id="pills">
       <li><span class="ar">قوة الفكرة</span><span class="en">A strong idea</span></li>
       <li><span class="ar">جمال التفاصيل</span><span class="en">Beautiful detail</span></li>
@@ -128,33 +162,55 @@
     <p><span class="ar">اسحب الخط وشوف الفرق.</span><span class="en">Drag the line to see the difference.</span></p>
     <div class="ba"><div class="after"><img src="img/me.webp" alt="بعد الإضاءة" loading="lazy"></div><img class="before" src="img/raw.webp" alt="قبل الإضاءة" loading="lazy"><u></u><b class="t1"><span class="ar">قبل</span><span class="en">Before</span></b><b class="t2"><span class="ar">بعد</span><span class="en">After</span></b><input type="range" id="ba-o" min="0" max="100" value="50" dir="ltr" aria-label="قبل وبعد / Before and after"></div>
   </div>
-  <div class="wrap" id="serv">
-    <button data-wa="social"><span class="ar">تصميمات سوشيال ميديا</span><span class="en">Social media design</span></button>
-    <button data-wa="identity"><span class="ar">هوية بصرية</span><span class="en">Visual identity</span></button>
-    <button data-wa="memo"><span class="ar">أغلفة مذكرات</span><span class="en">Booklet covers</span></button>
+  </section>
+
+<section id="process" class="pad">
+  <div class="wrap"><h2><span class="ar">إزاي بنشتغل</span><span class="en">How we work</span></h2><ol class="steps"><li><span class="no" dir="ltr">01</span><h3><span class="ar">الاستكشاف</span><span class="en">Discovery</span></h3><p><span class="ar">بفهم احتياجك وهدفك وجمهورك.</span><span class="en">Understanding your needs, objectives and audience.</span></p></li><li><span class="no" dir="ltr">02</span><h3><span class="ar">الاتجاه الإبداعي</span><span class="en">Creative Direction</span></h3><p><span class="ar">بنطوّر الفكرة البصرية وطريقة التنفيذ.</span><span class="en">Developing the visual concept and creative approach.</span></p></li><li><span class="no" dir="ltr">03</span><h3><span class="ar">التنفيذ</span><span class="en">Design Execution</span></h3><p><span class="ar">بعمل التصميمات النهائية باهتمام بكل تفصيلة.</span><span class="en">Creating the final designs with attention to detail.</span></p></li><li><span class="no" dir="ltr">04</span><h3><span class="ar">المراجعة والتعديل</span><span class="en">Review &amp; Refinement</span></h3><p><span class="ar">بنراجع ملاحظاتك ونعدّل حسب النطاق المتفق عليه.</span><span class="en">Reviewing feedback and refining within the agreed scope.</span></p></li><li><span class="no" dir="ltr">05</span><h3><span class="ar">التسليم</span><span class="en">Final Delivery</span></h3><p><span class="ar">بتستلم التصميمات المعتمدة بالصيغ المطلوبة.</span><span class="en">Delivering approved designs in the required formats.</span></p></li></ol></div>
+</section>
+
+<section id="words" class="pad">
+  <div class="wrap">
+    <h2><span class="ar">آراء العملاء</span><span class="en">Client feedback</span></h2>
+    <div id="tlist"></div>
+    <div id="tempty"><p><span class="ar">اشتغلنا مع بعض قبل كده؟ رأيك يهمني ويتعرض هنا بعد إذنك.</span><span class="en">Worked with me before? I’d love your feedback, shown here with your permission.</span></p><a class="btn glass line" id="review" target="_blank" rel="noopener" href="https://wa.me/darsh2000?s=t"><span class="ar">ابعت رأيك</span><span class="en">Send your feedback</span></a></div>
+    <ul id="logos" hidden></ul>
   </div>
 </section>
 
 <section id="contact">
   <div class="rays" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2><span class="ar">يلا <span class="k" data-k="2.2" aria-label="نبدأ"><span aria-hidden="true">نب&zwj;<i></i>&zwj;دأ</span></span></span><span class="en">Let’s start</span></h2>
-    <p data-t="contact"><span class="ar">اكتب اسمك وفكرتك، ونكمل كلامنا على الواتساب.</span><span class="en">Leave your name and your idea, and we’ll carry on over WhatsApp.</span></p>
-    <button class="btn white" data-wa><span class="ar">سجّل طلبك</span><span class="en">Send your request</span></button>
+  <div class="wrap two">
+    <div>
+      <h2><span class="ar">يلا نبدأ مشروع يليق بطموحك.</span><span class="en">Let’s Create Something Exceptional.</span></h2>
+      <p data-t="contact"><span class="ar">املا البيانات، ونكمل كلامنا على الواتساب.</span><span class="en">Fill in the details and we’ll carry on over WhatsApp.</span></p>
+      <div id="peek" aria-hidden="true"><img src="img/ball.webp" alt="" width="420" height="420" loading="lazy"></div>
+      <p><a id="wa3" class="wa-link" target="_blank" rel="noopener" href="https://wa.me/darsh2000?s=t"><span class="ar">أو كلمني على واتساب مباشرة</span><span class="en">Or message me directly on WhatsApp</span></a></p>
+    </div>
+    <form id="brief" novalidate>
+      <div class="f"><label for="c-name"><span class="ar">الاسم بالكامل</span><span class="en">Full Name</span> <i aria-hidden="true">*</i></label><input id="c-name" name="c-name" autocomplete="name" required><p class="fe" id="c-name-e" hidden></p></div>
+      <div class="f"><label for="c-biz"><span class="ar">اسم النشاط</span><span class="en">Business Name</span> <small>(<span class="ar">اختياري</span><span class="en">optional</span>)</small></label><input id="c-biz" name="c-biz" autocomplete="organization"><p class="fe" id="c-biz-e" hidden></p></div>
+      <div class="f"><label for="c-country"><span class="ar">الدولة</span><span class="en">Country</span> <i aria-hidden="true">*</i></label><input id="c-country" name="c-country" autocomplete="country-name" list="countries" required><p class="fe" id="c-country-e" hidden></p></div>
+      <div class="f"><label for="c-service"><span class="ar">الخدمة المطلوبة</span><span class="en">Service Required</span> <i aria-hidden="true">*</i></label><select id="c-service" required><option value="" data-ar="اختار الخدمة" data-en="Choose a service"></option><option value="social" data-ar="تصميم سوشيال ميديا" data-en="Social Media Design"></option><option value="identity" data-ar="هوية بصرية" data-en="Visual Identity"></option><option value="edu" data-ar="تصميم تعليمي" data-en="Educational Design"></option><option value="yt" data-ar="تصميم يوتيوب" data-en="YouTube Design"></option><option value="ads" data-ar="حملة إعلانية" data-en="Advertising Campaign"></option><option value="other" data-ar="حاجة تانية" data-en="Other"></option></select><p class="fe" id="c-service-e" hidden></p></div>
+      <div class="f"><label for="c-budget"><span class="ar">ميزانية المشروع</span><span class="en">Project Budget</span> <small>(<span class="ar">اختياري</span><span class="en">optional</span>)</small></label><input id="c-budget" name="c-budget" ><p class="fe" id="c-budget-e" hidden></p></div>
+      <div class="f"><label for="c-desc"><span class="ar">وصف المشروع</span><span class="en">Project Description</span> <i aria-hidden="true">*</i></label><textarea id="c-desc" rows="4" required></textarea><p class="fe" id="c-desc-e" hidden></p></div>
+      <datalist id="countries"><option value="Egypt"><option value="Saudi Arabia"><option value="United Arab Emirates"><option value="Kuwait"><option value="Qatar"><option value="مصر"><option value="السعودية"><option value="الإمارات"><option value="الكويت"><option value="قطر"></datalist>
+      <button class="btn" type="submit"><span class="ar">ابعت على الواتساب</span><span class="en">Send via WhatsApp</span></button>
+      <p id="status" role="status"></p>
+    </form>
   </div>
-  <img class="me2" src="img/me.webp" alt="" loading="lazy">
 </section>
 </main>
 
-<footer><div class="wrap">
+<footer><svg class="hill" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 121C380-38 1060-38 1440 121z"/></svg><div class="wrap">
   <a class="logo" href="#top" aria-label="مستر كفوري"></a>
   <p><span class="ar">مستر كفوري، مصمم جرافيك</span><span class="en">Mr Kofory, graphic designer</span></p>
   <a id="wa2" href="https://wa.me/darsh2000?s=t" target="_blank" rel="noopener"><span class="ar">واتساب</span><span class="en">WhatsApp</span> <bdi>darsh2000</bdi></a>
 </div></footer>
 
+<nav id="dock" aria-label="أقسام الصفحة / Page sections"><a href="#social"><span class="ar">الأعمال</span><span class="en">Work</span></a><a href="#cases"><span class="ar">المشاريع</span><span class="en">Projects</span></a><a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a><a href="#about"><span class="ar">عني</span><span class="en">About</span></a><a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a><i aria-hidden="true"></i></nav>
 <button id="bub" aria-expanded="false" aria-controls="pop" aria-label="واتساب / WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm5.300 13.900c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.500-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.200c.3-.300.6-.3.8-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.300 0 .5l-.4.600c-.2.200-.3.300-.1.600.2.300.8 1.300 1.700 2 1.100 1 2 1.300 2.300 1.500.3.100.5.100.6-.1l.9-1c.2-.3.4-.2.600-.1l1.900.9c.3.100.5.200.500.300.1.200.1.700-.2 1.400Z"/></svg><span id="tip"><span class="ar">سجّل طلبك هنا</span><span class="en">Start here</span></span></button>
 <aside id="pop" role="dialog" aria-label="واتساب / WhatsApp" inert>
-  <div class="ph"><img src="img/me.webp" alt=""><b><span class="ar">مستر كفوري</span><span class="en">Mr Kofory</span></b><button id="popx" aria-label="إغلاق / Close">×</button></div>
+  <div class="ph"><img src="img/me-new.webp" alt=""><b><span class="ar">مستر كفوري</span><span class="en">Mr Kofory</span></b><button id="popx" aria-label="إغلاق / Close">×</button></div>
   <div class="pb">
     <div class="msg"><span class="ar">أهلاً بيك! اكتب بياناتك وهتوصلني رسالة جاهزة على الواتساب.</span><span class="en">Hi! Fill this in and it becomes a ready WhatsApp message to me.</span></div>
     <form id="form" novalidate>
@@ -177,12 +233,15 @@
   <button id="lbp" aria-label="السابق / Previous"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
   <button id="lbn" aria-label="التالي / Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
 </dialog>
+<dialog id="case" aria-labelledby="case-t"></dialog>
 <button id="admb" hidden>لوحة التحكم</button>
 <dialog id="adm" aria-labelledby="admt" dir="rtl" lang="ar"></dialog>
 <!-- التصميمات اللي اتضافت أو اتشالت من لوحة الإدارة. أي تعديل على الصفحة لازم يحافظ على اللي هنا. -->
 <script type="application/json" id="data">{"add":[],"hide":[]}</script>
+<script src="js/content.js"></script>
 <script src="js/works.js"></script>
 <script src="js/main.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/admin.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
